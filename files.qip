@@ -1,0 +1,38 @@
+# Burger Time (Data East 1982) — project file list (sourced by the .qsf).
+# 2x rm6502 (main with the DECO CPU-7 opcode fetch) + 2x AY-3-8910 (rmAY38910), everything in BRAM.
+
+# —— pause overlay (rmTSamurai version) ——
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/video/pause_overlay.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/video/pause_text.sv
+
+# —— savestate (Raiden / KanekoPandora framework) ——
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/ss/raiden_ddr_if.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/ss/savestate.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/ss/savestate_ram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/ss/memory_stream.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/ss/ss_ddr_gate.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/ss/raiden_ss_manager.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/ss/savestate_ui.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/ss/ss_chip_slave.sv
+
+# —— CPU: rm6502 (rm_CPU/rm6502_Private) ——
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rm6502/rm6502_pkg.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rm6502/rm6502_decode.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rm6502/rm6502.sv
+
+# —— sound: 2x AY-3-8910, rmAY38910 (rm_Chip/Audio/rmYamahaSSG_PSG, commit c250b61) ——
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rmssg/rmYM2149.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/rmssg/rmAY3891x.sv
+
+# —— Burger Time ——
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/btime/btime_dpram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/btime/btime_pal.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/btime/btime_rotate_fifo.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/btime/btime_video_rot.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/btime/btime_video.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/btime/btime_audio.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/btime/btime_top.sv
+
+# —— PLL (96 MHz) ——
+set_global_assignment -name VERILOG_FILE rtl/pll.v
+set_global_assignment -name QIP_FILE rtl/pll.qip
